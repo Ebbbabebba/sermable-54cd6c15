@@ -25,6 +25,7 @@ export type Database = {
           user_id: string
           visible_word_indices: Json | null
         }
+        ComputedFields: never
         Insert: {
           beat_id: string
           current_phase?: string | null
@@ -73,6 +74,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -105,6 +107,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -133,6 +136,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -161,6 +165,7 @@ export type Database = {
           topic: string
           topic_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_order: number
@@ -217,6 +222,7 @@ export type Database = {
           segment_order: number
           speech_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -266,6 +272,7 @@ export type Database = {
           speech_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           covered_segments?: number[] | null
@@ -319,6 +326,7 @@ export type Database = {
           topic_name: string
           topic_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -369,6 +377,7 @@ export type Database = {
           times_spoken_correctly: number
           word: string
         }
+        ComputedFields: never
         Insert: {
           consecutive_sessions_correct?: number | null
           created_at?: string
@@ -431,6 +440,7 @@ export type Database = {
           visibility_percent: number | null
           was_overdue: boolean | null
         }
+        ComputedFields: never
         Insert: {
           beat_id?: string | null
           created_at?: string
@@ -482,6 +492,7 @@ export type Database = {
           transcription: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_feedback?: string | null
           created_at?: string | null
@@ -547,6 +558,7 @@ export type Database = {
           topic_order: number
           topic_title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -632,6 +644,7 @@ export type Database = {
           total_successful_recalls: number
           words_hidden_per_round: number | null
         }
+        ComputedFields: never
         Insert: {
           beat_order: number
           checkpoint_hidden_indices?: Json | null
@@ -742,6 +755,7 @@ export type Database = {
           transcription: string | null
           user_rating: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis?: string | null
           connector_words?: Json | null
@@ -817,6 +831,7 @@ export type Database = {
           user_id: string | null
           word_performance_json: Json | null
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number | null
           avg_time_per_word_ms?: number | null
@@ -889,6 +904,7 @@ export type Database = {
           word_index: number
           wrong_attempts: string[] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -957,6 +973,7 @@ export type Database = {
           subscription_tier: Database["public"]["Enums"]["subscription_tier"]
           timezone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1017,6 +1034,7 @@ export type Database = {
           speech_id: string
           success_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           adaptive_frequency_multiplier?: number | null
           card_state?: string | null
@@ -1081,6 +1099,7 @@ export type Database = {
           speech_id: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           beat_index: number
           created_at?: string
@@ -1127,6 +1146,7 @@ export type Database = {
           transcript: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           beat_end: number
           beat_start: number
@@ -1181,6 +1201,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
@@ -1220,6 +1241,7 @@ export type Database = {
           times_correct: number | null
           times_missed: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           end_word_index: number
@@ -1286,6 +1308,7 @@ export type Database = {
           times_practiced: number
           visibility_percent: number | null
         }
+        ComputedFields: never
         Insert: {
           anchor_keywords?: number[] | null
           average_accuracy?: number | null
@@ -1369,6 +1392,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           base_word_visibility_percent?: number | null
           consecutive_struggles?: number | null
@@ -1457,6 +1481,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string | null
@@ -1497,6 +1522,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1519,6 +1545,7 @@ export type Database = {
           day: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day: string
@@ -1552,6 +1579,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_hesitation_rate?: number | null
           avg_response_delay_ms?: number | null
@@ -1606,6 +1634,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1648,6 +1677,7 @@ export type Database = {
           urgency_score: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "speeches_user_id_fkey"
@@ -1853,7 +1883,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -1883,7 +1916,7 @@ export type Database = {
         }[]
       }
       get_users_with_due_reviews: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           due_count: number
           push_platform: string
