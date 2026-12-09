@@ -17,3 +17,4 @@
 - Delete persisted recording drafts only after successful analysis, and detach recorder callbacks on exit; only unfinished analysis should offer recovery on reopening.
 - Reuse support-restoring repetition reset for practice retries in every word-visibility phase; recovery must never synthesize recognition matches or advance mastery.
 - Guard camera permission requests against view closure and stop every stale stream; native permission denials open app-specific settings so delayed permission responses cannot leave a camera active.
+- Keep onboarding contour animation in a decorative, token-colored canvas with resize cleanup and reduced-motion/visibility guards so background motion cannot interfere with navigation or continue offscreen.

@@ -46,6 +46,10 @@
   --onboarding-adaptive: 35 100% 96%;
   --onboarding-learning: 266 70% 97%;
   --onboarding-presentation: 349 100% 97%;
+  --onboarding-wave-blue: 208 72% 69%;
+  --onboarding-wave-sky: 194 68% 76%;
+  --onboarding-wave-rose: 329 68% 78%;
+  --onboarding-wave-pink: 346 76% 83%;
 }
 html,body { background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: var(--font-system); font-feature-settings:normal; }
 h1,h2,h3,h4,h5,h6,.s-cy,.s-d4 { font-family: var(--font-system); letter-spacing: 0; }
@@ -75,7 +79,8 @@ h1,h2,h3,h4,h5,h6,.s-cy,.s-d4 { font-family: var(--font-system); letter-spacing:
 .ui-button--size-lg { min-height:3rem; padding:0.75rem 1.5rem; font-size:1rem; }
 .ui-button--size-xl { min-height:3.5rem; padding:1rem 2rem; font-size:1rem; }
 .ui-button--size-icon { width:2.75rem; height:2.75rem; padding:0; flex-shrink:0; }
-.onboarding { position:fixed; inset:0; height:100dvh; display:flex; flex-direction:column; overflow:hidden; color:hsl(var(--foreground)); transition:background-color 240ms; }
+.onboarding { position:fixed; inset:0; height:100dvh; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; color:hsl(var(--foreground)); transition:background-color 240ms; }
+.onboarding__waves { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
 .onboarding--welcome { background:hsl(var(--onboarding-welcome)); }
 .onboarding--practice { background:hsl(var(--onboarding-practice)); }
 .onboarding--adaptive { background:hsl(var(--onboarding-adaptive)); }

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, MessageCircle, GraduationCap, TrendingUp, Theater } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { IntroWave } from "@/components/brand/IntroWave";
+import { OnboardingWaves } from "@/components/brand/OnboardingWaves";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const STEPS = [
@@ -39,6 +40,7 @@ const Onboarding = () => {
   }, []);
   return (
     <div className={`onboarding onboarding--${step.key}`}>
+      <OnboardingWaves />
       <header className="onboarding__header">
         <div className="onboarding__progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={currentStep + 1} aria-label={t("onboarding.continue")}>
           {STEPS.map((s, i) => <span key={s.key} className={`onboarding__track ${i <= currentStep ? "is-complete" : ""}`} />)}
