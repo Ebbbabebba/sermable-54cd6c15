@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { ImprovedNoise } from "three/examples/jsm/math/ImprovedNoise.js";
 
 /** Decorative contour waves, independent of onboarding state. */
 export function OnboardingWaves() {
@@ -18,25 +19,32 @@ export function OnboardingWaves() {
     let frame = 0;
     let lastPaint = 0;
     let elapsed = 0;
+    const perlin = new ImprovedNoise();
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      const spacing = 12;
-      const time = elapsed / 1000;
-      for (let line = -14; line < height / spacing + 14; line++) {
+      const spacing = 10;
+      const time = elapsed / 1000 * 0.085;
+      const scale = Math.max(width, 650);
+      const amplitude = Math.min(height * 0.26, 190);
+      const margin = Math.ceil(amplitude * 1.6 / spacing);
+      for (let line = -margin; line < height / spacing + margin; line++) {
         const baseline = line * spacing;
-        const band = Math.floor((line + 14) / 9) % colors.length;
+        const band = Math.floor((line + margin) / 9) % colors.length;
         context.strokeStyle = colors[band];
-        context.globalAlpha = 0.24 + 0.16 * (0.5 + 0.5 * Math.sin(line * 0.24 + time * 0.3));
+        context.globalAlpha = 0.26 + 0.18 * (0.5 + perlin.noise(4.2, baseline / scale, time));
         context.lineWidth = 1.2;
         context.beginPath();
         for (let x = -8; x <= width + 8; x += 8) {
-          const position = x / Math.max(width, 1);
-          const depth = baseline / Math.max(height, 1);
-          const amplitude = Math.min(height * 0.12, 90);
-          const y = baseline
-            + Math.sin(position * Math.PI * 2.5 + depth * 2.1 + time * 0.22) * amplitude
-            + Math.sin(position * Math.PI * 4.1 - depth * 1.6 - time * 0.16) * amplitude * 0.36;
+          const position = x / scale * 2.7;
+          const depth = baseline / scale * 1.3;
+          // A shared drifting field keeps adjacent contours coherent, while
+          // domain warping and finer octaves break up regular sine-wave crests.
+          const warp = perlin.noise(position * 0.65 + 8.4, depth * 0.7, time * 0.6);
+          const broad = perlin.noise(position + warp * 0.85, depth + 2.8, time);
+          const detail = perlin.noise(position * 2.1 + 12.3, depth * 1.5, time * 0.8);
+          const fine = perlin.noise(position * 4.2, depth * 2.2 + 6.1, time * 0.55);
+          const y = baseline + amplitude * (broad * 1.65 + detail * 0.38 + fine * 0.09);
           if (x === -8) context.moveTo(x, y);
           else context.lineTo(x, y);
         }
