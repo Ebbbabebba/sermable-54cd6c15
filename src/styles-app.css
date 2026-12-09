@@ -50,6 +50,10 @@
   --onboarding-wave-sky: 194 68% 76%;
   --onboarding-wave-rose: 329 68% 78%;
   --onboarding-wave-pink: 346 76% 83%;
+  --onboarding-wave-blue-strong: 208 86% 53%;
+  --onboarding-wave-sky-strong: 194 82% 55%;
+  --onboarding-wave-rose-strong: 329 82% 61%;
+  --onboarding-wave-pink-strong: 346 88% 67%;
 }
 html,body { background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: var(--font-system); font-feature-settings:normal; }
 h1,h2,h3,h4,h5,h6,.s-cy,.s-d4 { font-family: var(--font-system); letter-spacing: 0; }

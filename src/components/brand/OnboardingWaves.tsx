@@ -14,6 +14,8 @@ export function OnboardingWaves() {
     const styles = getComputedStyle(canvas);
     const colors = ["--onboarding-wave-blue", "--onboarding-wave-sky", "--onboarding-wave-rose", "--onboarding-wave-pink"]
       .map(token => `hsl(${styles.getPropertyValue(token).trim()})`);
+    const strongColors = ["--onboarding-wave-blue-strong", "--onboarding-wave-sky-strong", "--onboarding-wave-rose-strong", "--onboarding-wave-pink-strong"]
+      .map(token => `hsl(${styles.getPropertyValue(token).trim()})`);
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -24,16 +26,24 @@ export function OnboardingWaves() {
     const draw = () => {
       context.clearRect(0, 0, width, height);
       const spacing = 10;
-      const time = elapsed / 1000 * 0.085;
+      const time = elapsed / 1000 * 0.025;
       const scale = Math.max(width, 650);
       const amplitude = Math.min(height * 0.26, 190);
       const margin = Math.ceil(amplitude * 1.6 / spacing);
       for (let line = -margin; line < height / spacing + margin; line++) {
         const baseline = line * spacing;
         const band = Math.floor((line + margin) / 9) % colors.length;
-        context.strokeStyle = colors[band];
-        context.globalAlpha = 0.26 + 0.18 * (0.5 + perlin.noise(4.2, baseline / scale, time));
-        context.lineWidth = 1.2;
+        const emphasis = Math.pow(0.5 + 0.5 * Math.sin(line * 0.59), 5);
+        const highlight = 0.2 + 0.6 * (0.5 + perlin.noise(3.7, baseline / scale * 2, time * 0.4));
+        const ink = context.createLinearGradient(0, 0, Math.max(width, 1), 0);
+        ink.addColorStop(0, colors[band]);
+        ink.addColorStop(Math.max(0, highlight - 0.18), colors[band]);
+        ink.addColorStop(highlight, strongColors[band]);
+        ink.addColorStop(Math.min(1, highlight + 0.18), colors[band]);
+        ink.addColorStop(1, colors[band]);
+        context.strokeStyle = ink;
+        context.globalAlpha = 0.3 + emphasis * 0.55;
+        context.lineWidth = 1.1 + emphasis * 0.45;
         context.beginPath();
         for (let x = -8; x <= width + 8; x += 8) {
           const position = x / scale * 2.7;
