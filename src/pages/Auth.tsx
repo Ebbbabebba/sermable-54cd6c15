@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { waitForStableSession } from "@/lib/authSession";
+import { OnboardingWaves } from "@/components/brand/OnboardingWaves";
 
 
 const Auth = () => {
@@ -112,7 +113,8 @@ const Auth = () => {
 
   if (isForgotPassword) {
     return (
-      <div className="s-l6 s-c5 s-ib s-ig s-mw s-oh s-nd">
+      <div className="auth-page s-l6 s-c5 s-ib s-ig s-mw s-oh s-nd">
+        <OnboardingWaves />
         <Card className="s-y7 s-jq s-2y">
           <CardHeader className="s-sy">
             <CardTitle className="s-ta s-u0">{t('auth.resetPassword')}</CardTitle>
@@ -157,7 +159,8 @@ const Auth = () => {
   }
 
   return (
-    <div className="s-l6 s-c5 s-ib s-ig s-mw s-oh s-nd">
+    <div className="auth-page s-l6 s-c5 s-ib s-ig s-mw s-oh s-nd">
+      <OnboardingWaves />
       <Card className="s-y7 s-jq s-2y">
         <CardHeader className="s-sy">
           <CardTitle className="s-ta s-u0">

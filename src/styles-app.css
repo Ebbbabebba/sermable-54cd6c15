@@ -85,6 +85,9 @@ h1,h2,h3,h4,h5,h6,.s-cy,.s-d4 { font-family: var(--font-system); letter-spacing:
 .ui-button--size-icon { width:2.75rem; height:2.75rem; padding:0; flex-shrink:0; }
 .onboarding { position:fixed; inset:0; height:100dvh; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; color:hsl(var(--foreground)); transition:background-color 240ms; }
 .onboarding__waves { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.auth-page { position:fixed; inset:0; height:100dvh; min-height:0; isolation:isolate; overflow-y:auto; background:hsl(var(--onboarding-welcome)); padding-top:calc(env(safe-area-inset-top,0px) + 1rem); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 1rem); }
+.auth-page .onboarding__waves { position:fixed; }
+.auth-page > .ui-card { margin-block:auto; flex-shrink:0; }
 .onboarding--welcome { background:hsl(var(--onboarding-welcome)); }
 .onboarding--practice { background:hsl(var(--onboarding-practice)); }
 .onboarding--adaptive { background:hsl(var(--onboarding-adaptive)); }
